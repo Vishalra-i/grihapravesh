@@ -26,6 +26,18 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://grihapravesh.site"),
     title: { default: settings.seoTitle, template: "%s | Griha Pravesh" },
     description: settings.seoDescription,
+    applicationName: "Griha Pravesh",
+    category: "home improvement",
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: "Griha Pravesh",
+      title: settings.seoTitle,
+      description: settings.seoDescription,
+      url: "/",
+    },
+    twitter: { card: "summary_large_image", title: settings.seoTitle, description: settings.seoDescription },
   };
 }
 
