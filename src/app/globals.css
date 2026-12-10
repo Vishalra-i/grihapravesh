@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Brand tokens (Tailwind v4 reads these from CSS instead of tailwind.config.ts) */
+@theme {
+  --color-charcoal: #1e2126;
+  --color-gold: #c9a66b;
+  --color-ivory: #f5efe6;
+  --color-stone: #8a8d91;
+
+  --font-heading: var(--font-montserrat), sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
