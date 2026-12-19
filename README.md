@@ -126,13 +126,25 @@ Create the first super admin (run once):
 
 Included: dashboard with live charts, franchise and enquiry lists with search, filters and pagination, detail pages with status, assignment, follow-up dates and private notes, CSV export, user management, and an audit log of admin actions.
 
+### Store management
+
+Super Admins create store manager accounts from **Admin → Users**, selecting an existing outlet for each account. A store manager signs in at `/store/login` with their email and temporary password. They are prompted to set a new password on first sign-in. Add or edit outlet records under **Admin → Outlets**; only Super Admins can save outlet changes.
+
+The store workspace at `/store` includes daily, monthly and all-time invoice totals, today's order count, low-stock alerts (5 units or fewer), and items without a sale in the previous 3 months. Managers can create store inventory items, record purchases (which add units to stock), and create invoices with an option to deduct stock automatically. Inventory, invoices and purchases are stored in separate MongoDB collections and every record is scoped to its outlet. Super Admins can review consolidated store totals at **Admin → All stores**; store managers cannot access that view or another store's records.
+
+| Store role | Access |
+| --- | --- |
+| Store Manager | Inventory, purchases, invoices, and dashboard data for the assigned outlet only |
+
+Invoice creation and purchases use MongoDB transactions so stock and financial records commit together. Use a MongoDB deployment that supports transactions (such as Atlas or a replica set). Invoice totals are gross recorded sales and do not subtract purchase costs, returns, tax or discounts.
+
 Security: passwords use scrypt; sessions store only a SHA-256 hash of an HTTP-only cookie token and expire after 7 days; login locks out after 5 failures for 15 minutes; every page and action checks the session and role on the server; Server Actions are origin-checked by Next.js.
 
 Limits to know: the login rate limiter is in memory, so it works for a single server instance. Use Redis before running several instances. Sessions are database-backed, so they survive restarts.
 
 ## Content management
 
-Content Managers and Super Admins manage the catalogue and site text. Managers and Super Admins manage outlets.
+Content Managers and Super Admins manage the catalogue and site text. Super Admins manage outlets.
 
 - **Categories** (`/admin/categories`): add, rename, reorder and hide categories. A category that still has products cannot be deleted.
 - **Products** (`/admin/products`): name, material, finish, colour, dimensions, description, featured flag, and a published switch. Drafts are hidden from the website.

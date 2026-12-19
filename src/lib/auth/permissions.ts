@@ -1,4 +1,4 @@
-export const ROLES = ["super_admin", "manager", "sales_executive", "content_manager"] as const;
+export const ROLES = ["super_admin", "manager", "sales_executive", "content_manager", "store_manager"] as const;
 export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABELS: Record<Role, string> = {
@@ -6,6 +6,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   manager: "Manager",
   sales_executive: "Sales Executive",
   content_manager: "Content Manager",
+  store_manager: "Store Manager",
 };
 
 export const PERMISSIONS = [
@@ -22,9 +23,10 @@ export type Permission = (typeof PERMISSIONS)[number];
 
 const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   super_admin: PERMISSIONS,
-  manager: ["leads:view", "leads:update", "leads:export", "logs:view", "outlets:manage"],
+  manager: ["leads:view", "leads:update", "leads:export", "logs:view"],
   sales_executive: ["leads:view", "leads:update"],
   content_manager: ["content:manage"],
+  store_manager: [],
 };
 
 export function can(role: Role, permission: Permission): boolean {

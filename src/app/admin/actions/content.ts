@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import mongoose from "mongoose";
 import { requirePermission } from "@/lib/auth/guards";
+import { requireSuperAdmin } from "@/lib/auth/store";
 import { connectToDatabase } from "@/lib/mongodb";
 import { logActivity } from "@/lib/audit";
 import { slugify } from "@/lib/slug";
@@ -158,7 +159,7 @@ export async function deleteProductAction(id: string): Promise<void> {
 // ---------- Outlets ----------
 
 export async function saveOutletAction(id: string, _previous: FormState, formData: FormData): Promise<FormState> {
-  const admin = await requirePermission("outlets:manage");
+  const admin = await requireSuperAdmin();
 
   const parsed = outletSchema.safeParse({
     name: str(formData, "name"),

@@ -48,7 +48,7 @@ export async function loginAction(_previous: FormState, formData: FormData): Pro
   await createSession(String(admin._id), userAgent);
   await logActivity({ adminId: String(admin._id), adminEmail: admin.email, action: "login", details: `IP ${ip}` });
 
-  redirect(admin.mustChangePassword ? "/admin/change-password" : "/admin");
+  redirect(admin.role === "store_manager" ? (admin.mustChangePassword ? "/store/change-password" : "/store") : admin.mustChangePassword ? "/admin/change-password" : "/admin");
 }
 
 export async function logoutAction(): Promise<void> {
@@ -103,5 +103,5 @@ export async function changePasswordAction(_previous: FormState, formData: FormD
   await createSession(current.id, (await headers()).get("user-agent") ?? "");
   await logActivity({ adminId: current.id, adminEmail: current.email, action: "password_changed" });
 
-  redirect("/admin");
+  redirect(current.role === "store_manager" ? "/store" : "/admin");
 }

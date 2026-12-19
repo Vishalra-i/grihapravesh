@@ -7,6 +7,7 @@ const adminUserSchema = new Schema(
     name: { type: String, required: true, trim: true, maxlength: 80 },
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ROLES, required: true },
+    outlet: { type: Schema.Types.ObjectId, ref: "Outlet", default: null, index: true },
     isActive: { type: Boolean, default: true },
     mustChangePassword: { type: Boolean, default: true },
     lastLoginAt: { type: Date, default: null },

@@ -8,7 +8,7 @@ export async function getSiteSettings() {
     return await SiteSetting.findOneAndUpdate(
       { key: "main" },
       { $setOnInsert: { key: "main" } },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     ).lean();
   } catch (error) {
     // A concurrent insert can still lose the race and report a duplicate key. The document exists then, so read it.

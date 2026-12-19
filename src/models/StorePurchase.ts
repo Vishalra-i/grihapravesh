@@ -1,0 +1,4 @@
+import mongoose, { Schema, InferSchemaType, Model } from "mongoose";
+const storePurchaseSchema = new Schema({ outlet: { type: Schema.Types.ObjectId, ref: "Outlet", required: true, index: true }, item: { type: Schema.Types.ObjectId, ref: "InventoryItem", required: true }, itemName: { type: String, required: true }, quantity: { type: Number, required: true }, unitCost: { type: Number, required: true }, total: { type: Number, required: true }, supplier: { type: String, default: "", maxlength: 120 }, createdBy: { type: Schema.Types.ObjectId, ref: "AdminUser", required: true } }, { timestamps: true });
+export type StorePurchaseDoc = InferSchemaType<typeof storePurchaseSchema>;
+export const StorePurchase: Model<StorePurchaseDoc> = (mongoose.models.StorePurchase as Model<StorePurchaseDoc>) || mongoose.model<StorePurchaseDoc>("StorePurchase", storePurchaseSchema);

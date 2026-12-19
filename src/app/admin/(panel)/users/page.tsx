@@ -3,6 +3,7 @@ import { ROLE_LABELS, type Role } from "@/lib/auth/permissions";
 import { connectToDatabase } from "@/lib/mongodb";
 import { formatDateTime } from "@/lib/utils";
 import { AdminUser } from "@/models/AdminUser";
+import { Outlet } from "@/models/Outlet";
 import { createUserAction, updateUserAction } from "@/app/admin/actions/users";
 import { CreateUserForm, UserRowForm } from "@/components/admin/UserForms";
 
@@ -12,7 +13,8 @@ export default async function UsersPage() {
   const admin = await requirePermission("users:manage");
 
   await connectToDatabase();
-  const users = await AdminUser.find().sort({ createdAt: 1 }).select("name email role isActive mustChangePassword lastLoginAt").lean();
+  const users = await AdminUser.find().sort({ createdAt: 1 }).select("name email role outlet isActive mustChangePassword lastLoginAt").lean();
+  const outlets = await Outlet.find().sort({ name: 1 }).select("name isActive").lean();
 
   return (
     <div className="space-y-8">
@@ -23,7 +25,7 @@ export default async function UsersPage() {
 
       <section className="bg-white p-6">
         <h2 className="mb-4 font-heading text-lg font-bold">Add a user</h2>
-        <CreateUserForm action={createUserAction} />
+        <CreateUserForm action={createUserAction} outlets={outlets.map((outlet) => ({ id: String(outlet._id), name: outlet.name, isActive: outlet.isActive }))} />
         <p className="mt-4 text-xs text-charcoal/60">New users get a temporary password and must change it at first sign-in. Share it privately.</p>
       </section>
 
@@ -52,6 +54,8 @@ export default async function UsersPage() {
                     role={user.role as Role}
                     isActive={user.isActive}
                     isSelf={String(user._id) === admin.id}
+                    outletId={user.outlet ? String(user.outlet) : ""}
+                    outlets={outlets.map((outlet) => ({ id: String(outlet._id), name: outlet.name, isActive: outlet.isActive }))}
                     action={updateUserAction.bind(null, String(user._id))}
                   />
                   <p className="mt-2 text-xs text-charcoal/50">{ROLE_LABELS[user.role as Role]}</p>

@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import type { FormState } from "@/app/admin/actions/auth";
 import { ROLE_LABELS, ROLES, type Role } from "@/lib/auth/permissions";
 
 const field = "border border-charcoal/20 bg-white px-3 py-2 text-sm";
 
-export function CreateUserForm({ action }: { action: (previous: FormState, formData: FormData) => Promise<FormState> }) {
+export function CreateUserForm({ action, outlets = [] }: { action: (previous: FormState, formData: FormData) => Promise<FormState>; outlets?: { id: string; name: string; isActive?: boolean }[] }) {
   const [state, formAction, pending] = useActionState(action, undefined);
 
   return (
@@ -28,6 +28,13 @@ export function CreateUserForm({ action }: { action: (previous: FormState, formD
         </select>
       </label>
       <label className="flex flex-col gap-1 text-xs font-semibold">
+        Store (for store manager)
+        <select name="outletId" defaultValue="" className={field}>
+          <option value="">No store</option>
+          {outlets.map((outlet) => <option key={outlet.id} value={outlet.id} disabled={outlet.isActive === false}>{outlet.name}{outlet.isActive === false ? " (inactive)" : ""}</option>)}
+        </select>
+      </label>
+      <label className="flex flex-col gap-1 text-xs font-semibold">
         Temporary password (12+ characters)
         <input name="temporaryPassword" type="password" required minLength={12} autoComplete="new-password" className={field} />
       </label>
@@ -45,21 +52,36 @@ type RowProps = {
   role: Role;
   isActive: boolean;
   isSelf: boolean;
+  outletId?: string;
   action: (previous: FormState, formData: FormData) => Promise<FormState>;
+  outlets?: { id: string; name: string; isActive?: boolean }[];
 };
 
-export function UserRowForm({ role, isActive, isSelf, action }: RowProps) {
+export function UserRowForm({ role, isActive, isSelf, outletId, action, outlets = [] }: RowProps) {
   const [state, formAction, pending] = useActionState(action, undefined);
+  const [selectedRole, setSelectedRole] = useState<Role>(role);
+  const [selectedOutlet, setSelectedOutlet] = useState(outletId ?? "");
 
   return (
     <form action={formAction} className="flex flex-wrap items-center gap-3">
       {/* Disabled controls are not submitted, so your own role and status are sent as hidden fields. */}
-      {isSelf && <input type="hidden" name="role" value={role} />}
+      {isSelf && <input type="hidden" name="role" value={selectedRole} />}
+      {isSelf && <input type="hidden" name="outletId" value={selectedOutlet} />}
       {isSelf && isActive && <input type="hidden" name="isActive" value="on" />}
-      <select name="role" defaultValue={role} disabled={isSelf} className={field}>
-        {ROLES.map((item) => (
-          <option key={item} value={item}>{ROLE_LABELS[item]}</option>
-        ))}
+      <select name="role" value={selectedRole} disabled={isSelf} className={field} onChange={(event) => {
+        const nextRole = event.target.value as Role;
+        setSelectedRole(nextRole);
+        if (nextRole !== "store_manager") setSelectedOutlet("");
+      }}>
+        {ROLES.map((item) => <option key={item} value={item}>{ROLE_LABELS[item]}</option>)}
+      </select>
+      <select name="outletId" value={selectedOutlet} className={field} disabled={isSelf} aria-label="Assigned store" onChange={(event) => {
+        const nextOutlet = event.target.value;
+        setSelectedOutlet(nextOutlet);
+        if (nextOutlet) setSelectedRole("store_manager");
+      }}>
+        <option value="">No store</option>
+        {outlets.map((outlet) => <option key={outlet.id} value={outlet.id} disabled={outlet.isActive === false}>{outlet.name}{outlet.isActive === false ? " (inactive)" : ""}</option>)}
       </select>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="isActive" defaultChecked={isActive} disabled={isSelf} className="accent-gold" />

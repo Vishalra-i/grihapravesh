@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function AdminLoginPage() {
         <div className="mt-8">
           <LoginForm />
         </div>
+        <p className="mt-5 text-center text-sm text-charcoal/70">Manage a store? <Link href="/store/login" className="font-semibold underline">Store sign in</Link></p>
       </div>
     </main>
   );

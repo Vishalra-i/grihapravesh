@@ -25,7 +25,7 @@ export async function createSession(adminId: string, userAgent: string): Promise
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/admin",
+    path: "/",
     expires: expiresAt,
   });
 }
@@ -48,6 +48,7 @@ export async function getCurrentAdmin() {
     email: admin.email,
     name: admin.name,
     role: admin.role as Role,
+    outletId: admin.outlet ? String(admin.outlet) : null,
     mustChangePassword: admin.mustChangePassword,
   };
 }
@@ -61,6 +62,7 @@ export async function destroyCurrentSession(): Promise<void> {
     await AdminSession.deleteOne({ tokenHash: hashToken(token) });
   }
   store.delete({ name: SESSION_COOKIE, path: "/admin" });
+  store.delete({ name: SESSION_COOKIE, path: "/" });
 }
 
 // Used after password changes, role changes or deactivation.

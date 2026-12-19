@@ -14,6 +14,7 @@ const LINKS: { href: string; label: string; permission?: Permission }[] = [
   { href: "/admin/products", label: "Products", permission: "content:manage" },
   { href: "/admin/categories", label: "Categories", permission: "content:manage" },
   { href: "/admin/outlets", label: "Outlets", permission: "outlets:manage" },
+  { href: "/admin/stores", label: "All stores", permission: "users:manage" },
   { href: "/admin/banners", label: "Promotional banners", permission: "content:manage" },
   { href: "/admin/collections", label: "Featured collections", permission: "content:manage" },
   { href: "/admin/gallery", label: "Inspiration gallery", permission: "content:manage" },
