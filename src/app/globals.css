@@ -52,6 +52,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .site-navigation {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .site-nav-link {
