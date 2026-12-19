@@ -19,7 +19,7 @@ export default async function HomePage() {
     <main>
       {/* Hero */}
       <section
-        className="relative flex min-h-[80vh] items-end overflow-hidden bg-charcoal px-6 pb-20 pt-28 text-ivory md:px-14"
+        className="relative flex min-h-[78vh] items-end overflow-hidden bg-gradient-to-br from-[#30343b] via-charcoal to-[#15171b] px-6 pb-20 pt-28 text-ivory md:px-14"
         style={settings.heroImageUrl ? { backgroundImage: `linear-gradient(180deg, rgba(30,33,38,.3), rgba(30,33,38,.9)), url(${settings.heroImageUrl})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
       >
         <div className="mx-auto w-full max-w-6xl">
@@ -27,7 +27,7 @@ export default async function HomePage() {
           <h1 className="mt-4 max-w-3xl font-heading text-5xl font-bold leading-tight md:text-7xl">{settings.heroHeading}</h1>
           <p className="mt-6 max-w-xl text-lg text-ivory/80">{settings.heroDescription}</p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/products" className="bg-gold px-6 py-3 font-semibold text-charcoal hover:bg-gold/90">Explore Collections</Link>
+            <Link href="/products" className="bg-gold px-6 py-3 font-semibold text-charcoal transition hover:bg-[#dfc18c]">Explore Collections</Link>
             <Link href="/outlets" className="border border-ivory/50 px-6 py-3 font-semibold hover:border-gold hover:text-gold">Find a Store</Link>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default async function HomePage() {
                 <Link key={String(c._id)} href={c.linkUrl || "/collections"} className="group relative flex aspect-[4/3] items-end overflow-hidden bg-[#2a2d33] p-6">
                   {c.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70 transition group-hover:opacity-90" loading="lazy" />
+                    <img src={c.imageUrl} alt={`${c.name} tile and surface collection`} className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-500 group-hover:scale-105 group-hover:opacity-90" loading="lazy" />
                   )}
                   <div className="relative">
                     <h3 className="font-heading text-xl font-bold">{c.name}</h3>

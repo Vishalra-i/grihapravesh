@@ -12,9 +12,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getPublishedProduct(slug);
   if (!product) return { title: "Product not found" };
+  const description = product.seoDescription || product.description.slice(0, 155) || `${product.name} from Griha Pravesh.`;
   return {
     title: product.seoTitle || product.name,
-    description: product.seoDescription || product.description.slice(0, 155) || `${product.name} from Griha Pravesh.`,
+    description,
+    alternates: { canonical: `/products/${encodeURIComponent(product.slug)}` },
+    openGraph: {
+      type: "website",
+      title: product.seoTitle || product.name,
+      description,
+      images: product.images[0] ? [{ url: product.images[0].url, alt: product.images[0].alt || product.name }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.seoTitle || product.name,
+      description,
+      images: product.images[0] ? [product.images[0].url] : undefined,
+    },
   };
 }
 
@@ -24,6 +38,17 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
 
   const whatsapp = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(`Hello Griha Pravesh, I am interested in ${product.name}. Please share more information.`)}`;
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description || `${product.name} from Griha Pravesh.`,
+    image: product.images.map((image) => image.url),
+    sku: product.productCode || undefined,
+    category: product.categorySlug.replace(/-/g, " "),
+    material: product.material || undefined,
+    brand: { "@type": "Brand", name: "Griha Pravesh" },
+  };
   const specs: [string, string][] = [
     ["Product code", product.productCode ?? ""],
     ["Application", product.application],
@@ -35,6 +60,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main className="px-6 py-16 md:px-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, "\\u003c") }} />
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div className="space-y-4">
           <div className="aspect-[4/3] bg-charcoal/5">

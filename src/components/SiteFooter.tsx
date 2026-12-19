@@ -26,7 +26,7 @@ export default async function SiteFooter() {
           <ul className="mt-4 space-y-2">
             <li><Link href="/outlets" className="hover:text-gold">Our Outlets</Link></li>
             <li><Link href="/franchise" className="hover:text-gold">Franchise</Link></li>
-            <li><Link href="/about" className="hover:text-gold">About Us</Link></li>
+            <li><Link href="/about" className="hover:text-gold">About Us</Link></li>\n            <li><a href="https://admin.grihapravesh.site" className="hover:text-gold">Store Login ↗</a></li>
             <li><Link href="/#enquiry" className="hover:text-gold">Contact</Link></li>
           </ul>
         </div>
