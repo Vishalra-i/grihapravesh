@@ -6,6 +6,37 @@ import { getHomeCollections, getGalleryItems } from "@/lib/queries/home";
 
 export const dynamic = "force-dynamic";
 
+const surfaceInspiration = [
+  {
+    name: "Calacatta-inspired marble",
+    type: "MARBLE LOOK",
+    description: "Bright white tones with expressive, soft veining.",
+    visual: "bg-[linear-gradient(135deg,#f7f4ed_0%,#e7e1d5_48%,#faf8f3_100%)]",
+    pattern: "bg-[linear-gradient(118deg,transparent_0%,transparent_38%,rgba(133,119,101,.24)_39%,transparent_41%,transparent_62%,rgba(133,119,101,.18)_63%,transparent_65%)]",
+  },
+  {
+    name: "Warm travertine",
+    type: "STONE LOOK",
+    description: "Quiet beige layers for calm, timeless spaces.",
+    visual: "bg-[linear-gradient(135deg,#d7c4a5_0%,#eee3d0_48%,#c7b18f_100%)]",
+    pattern: "bg-[repeating-linear-gradient(7deg,transparent_0px,transparent_17px,rgba(105,81,53,.13)_18px,transparent_21px)]",
+  },
+  {
+    name: "Urban concrete",
+    type: "CONCRETE LOOK",
+    description: "Understated grey character with a modern edge.",
+    visual: "bg-[linear-gradient(135deg,#c9c9c5_0%,#e5e3de_50%,#aaa9a3_100%)]",
+    pattern: "bg-[radial-gradient(ellipse_at_20%_30%,rgba(70,70,65,.12),transparent_35%),radial-gradient(ellipse_at_75%_70%,rgba(70,70,65,.1),transparent_32%)]",
+  },
+  {
+    name: "Deep graphite",
+    type: "DARK STONE LOOK",
+    description: "Rich charcoal tones for bold architectural details.",
+    visual: "bg-[linear-gradient(135deg,#25272a_0%,#55534e_52%,#191b1e_100%)]",
+    pattern: "bg-[linear-gradient(32deg,transparent_0%,transparent_45%,rgba(235,226,208,.13)_46%,transparent_47%,transparent_70%,rgba(235,226,208,.1)_71%,transparent_72%)]",
+  },
+];
+
 export default async function HomePage() {
   const [settings, categories, collections, gallery, outlets] = await Promise.all([
     getSiteSettings(),
@@ -51,6 +82,36 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Surface inspiration — visual concepts, not live inventory */}
+      <section className="bg-[#f4f1eb] px-6 py-20 md:px-14">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="font-heading text-sm font-semibold tracking-[0.2em] text-gold">THE MATERIAL EDIT</p>
+              <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold md:text-4xl">Find the surface that sets the mood.</h2>
+              <p className="mt-4 max-w-xl text-sm leading-6 text-charcoal/65">A few visual directions to help you imagine your space. These are illustrative finishes, not confirmed product listings or stock.</p>
+            </div>
+            <Link href="/products" className="text-sm font-semibold underline underline-offset-4">Browse actual catalogue</Link>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {surfaceInspiration.map((item) => (
+              <article key={item.name} className="group overflow-hidden border border-charcoal/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className={`relative aspect-[4/5] overflow-hidden ${item.visual}`}>
+                  <div className={`absolute -inset-8 rotate-[-12deg] scale-110 opacity-90 transition duration-700 group-hover:scale-125 ${item.pattern}`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10" />
+                  <span className="absolute left-4 top-4 border border-white/60 bg-white/75 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-charcoal backdrop-blur">{item.type}</span>
+                  <span className="absolute bottom-4 right-4 h-10 w-10 border border-white/60 bg-white/20 backdrop-blur" />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-heading text-lg font-bold text-charcoal">{item.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-charcoal/65">{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Featured collections */}
       {collections.length > 0 && (
